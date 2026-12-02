@@ -1,8 +1,14 @@
 [
-  { "id": 1, "name": "Kaos Polos Hitam", "price": 75000, "category": "Pakaian", "image": "../assets/images/kaos-hitam.jpg", "description": "Kaos katun nyaman dipakai sehari-hari." },
-  { "id": 2, "name": "Hoodie Abu-abu", "price": 180000, "category": "Pakaian", "image": "../assets/images/hoodie.jpg", "description": "Hoodie tebal dan hangat." },
-  { "id": 3, "name": "Celana Jeans", "price": 220000, "category": "Pakaian", "image": "../assets/images/jeans.jpg", "description": "Jeans slim fit." },
-  { "id": 4, "name": "Topi Baseball", "price": 55000, "category": "Aksesoris", "image": "../assets/images/topi.jpg", "description": "Topi dengan strap yang bisa diatur." },
-  { "id": 5, "name": "Tas Ransel", "price": 250000, "category": "Aksesoris", "image": "../assets/images/ransel.jpg", "description": "Ransel muat laptop 14 inci." },
-  { "id": 6, "name": "Sepatu Sneakers", "price": 320000, "category": "Sepatu", "image": "../assets/images/sneakers.jpg", "description": "Sneakers ringan untuk harian." }
+  { "id": 1, "name": "Kaos Polos Hitam", "price": 75000, "category": "Pakaian", "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80", "description": "Kaos katun nyaman dipakai sehari-hari." },
+  { "id": 2, "name": "Hoodie Abu-abu", "price": 180000, "category": "Pakaian", "image": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80", "description": "Hoodie tebal dan hangat untuk aktivitas harian." },
+  { "id": 3, "name": "Celana Jeans", "price": 220000, "category": "Pakaian", "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=80", "description": "Jeans nyaman dengan potongan modern." },
+  { "id": 4, "name": "Topi Baseball", "price": 55000, "category": "Aksesoris", "image": "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=800&q=80", "description": "Topi dengan strap yang bisa diatur." },
+  { "id": 5, "name": "Tas Ransel", "price": 250000, "category": "Aksesoris", "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80", "description": "Ransel praktis untuk menyimpan perlengkapan dan laptop." },
+  { "id": 6, "name": "Sepatu Sneakers", "price": 320000, "category": "Sepatu", "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80", "description": "Sneakers ringan dan nyaman untuk dipakai sehari-hari." },
+  { "id": 7, "name": "Jam Tangan Minimalis", "price": 275000, "category": "Aksesoris", "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80", "description": "Jam tangan bergaya minimalis yang cocok untuk suasana santai maupun formal." },
+  { "id": 8, "name": "Kacamata Hitam", "price": 125000, "category": "Aksesoris", "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80", "description": "Kacamata hitam ringan dengan tampilan modern." },
+  { "id": 9, "name": "Tumbler Stainless", "price": 89000, "category": "Perlengkapan", "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80", "description": "Botol minum praktis untuk menemani aktivitas di rumah dan perjalanan." },
+  { "id": 10, "name": "Earphone Wireless", "price": 199000, "category": "Elektronik", "image": "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=800&q=80", "description": "Earphone ringkas untuk mendengarkan musik dan menerima panggilan." },
+  { "id": 11, "name": "Lampu Meja", "price": 145000, "category": "Perlengkapan", "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80", "description": "Lampu meja dengan desain sederhana untuk ruang kerja atau kamar." },
+  { "id": 12, "name": "Tote Bag Kanvas", "price": 65000, "category": "Aksesoris", "image": "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80", "description": "Tas kanvas serbaguna yang ringan untuk kebutuhan sehari-hari." }
 ]

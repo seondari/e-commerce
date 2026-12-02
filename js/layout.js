@@ -7,7 +7,6 @@
   const esc = s => String(s).replace(/[&<>"']/g, c =>
     ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  // ---------- Tema (diterapkan segera supaya tidak berkedip) ----------
   function getTheme() {
     try {
       const t = localStorage.getItem(THEME_KEY);
@@ -15,18 +14,14 @@
     } catch {}
     return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
-  function applyTheme(t) {
-    document.documentElement.setAttribute("data-theme", t);
-  }
+  function applyTheme(t) { document.documentElement.setAttribute("data-theme", t); }
   applyTheme(getTheme());
 
-  // ---------- Font Awesome ----------
   const fa = document.createElement("link");
   fa.rel = "stylesheet";
   fa.href = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css";
   document.head.appendChild(fa);
 
-  // ---------- Helper ----------
   function getUser() {
     try { return JSON.parse(localStorage.getItem("currentUser")); }
     catch { return null; }
@@ -36,10 +31,7 @@
     const badge = document.getElementById("cart-badge");
     if (!badge) return;
     let count = 0;
-    try {
-      count = (JSON.parse(localStorage.getItem("cart")) || [])
-        .reduce((sum, i) => sum + i.qty, 0);
-    } catch {}
+    try { count = (JSON.parse(localStorage.getItem("cart")) || []).reduce((sum, i) => sum + i.qty, 0); } catch {}
     badge.textContent = count;
     badge.hidden = count === 0;
   }
@@ -49,9 +41,7 @@
     const badge = document.getElementById("wishlist-badge");
     if (!badge) return;
     let count = 0;
-    try {
-      count = (JSON.parse(localStorage.getItem("wishlist")) || []).length;
-    } catch {}
+    try { count = (JSON.parse(localStorage.getItem("wishlist")) || []).length; } catch {}
     badge.textContent = count;
     badge.hidden = count === 0;
   }
@@ -62,6 +52,7 @@
     if (!box) {
       box = document.createElement("div");
       box.id = "toast-box";
+      box.setAttribute("aria-live", "polite");
       document.body.appendChild(box);
     }
     const t = document.createElement("div");
@@ -79,21 +70,18 @@
     const btn = document.getElementById("theme-toggle");
     if (!btn) return;
     const dark = document.documentElement.getAttribute("data-theme") === "dark";
-    btn.innerHTML = dark
-      ? '<i class="fa-solid fa-sun"></i>'
-      : '<i class="fa-solid fa-moon"></i>';
+    btn.innerHTML = dark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
     btn.title = dark ? "Ganti ke tema terang" : "Ganti ke tema gelap";
   }
 
-  // ---------- Navbar & footer ----------
   function render() {
     const user = getUser();
-
     const nav = document.querySelector("nav.navbar");
     if (nav) {
       nav.innerHTML = `
         <a href="${root}index.html" class="logo"><i class="fa-solid fa-bag-shopping"></i> Toko Kita</a>
-        <ul>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="main-nav"><i class="fa-solid fa-bars"></i></button>
+        <ul id="main-nav">
           <li><a href="${root}index.html"><i class="fa-solid fa-house"></i> Beranda</a></li>
           <li><a href="${pages}products.html"><i class="fa-solid fa-store"></i> Produk</a></li>
           <li><a href="${pages}wishlist.html"><i class="fa-solid fa-heart"></i> Wishlist <span id="wishlist-badge" class="badge" hidden>0</span></a></li>
@@ -104,6 +92,15 @@
             : `<a href="${pages}login.html"><i class="fa-solid fa-right-to-bracket"></i> Login</a>`}</li>
           <li><button id="theme-toggle" class="icon-btn" type="button" aria-label="Ganti tema"></button></li>
         </ul>`;
+
+      const menuToggle = document.getElementById("menu-toggle");
+      const mainNav = document.getElementById("main-nav");
+      menuToggle.addEventListener("click", () => {
+        const open = mainNav.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Tutup menu navigasi" : "Buka menu navigasi");
+        menuToggle.innerHTML = `<i class="fa-solid ${open ? "fa-xmark" : "fa-bars"}"></i>`;
+      });
 
       document.getElementById("theme-toggle").addEventListener("click", () => {
         const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
