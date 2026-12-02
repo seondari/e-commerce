@@ -1,0 +1,1 @@
+1. { "id": 1, "name": "Kaos Polos Hitam", "price": 75000, "stock": 18, "category": "Pakaian", "image": "...", "description": "...", "variants": [{"name":"S","stock":4},{"name":"M","stock":8},{"name":"L","stock":6}] }
