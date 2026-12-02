@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - Toko Kita</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/layout.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="../index.html" class="logo">Toko Kita</a>
+  </nav>
+  <main class="container admin-page">
+    <header class="admin-header">
+      <div>
+        <p class="muted">Dashboard</p>
+        <h1><i class="fa-solid fa-screwdriver-wrench"></i> Kelola Produk</h1>
+      </div>
+      <button id="admin-logout" class="btn btn-danger" type="button"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </header>
+
+    <section class="admin-layout">
+      <form id="product-form" class="form-box admin-form">
+        <h2 id="form-title">Tambah Produk</h2>
+        <input id="product-id" type="hidden">
+        <label for="product-name">Nama produk</label>
+        <input id="product-name" required maxlength="80">
+        <label for="product-category">Kategori</label>
+        <input id="product-category" required maxlength="50">
+        <label for="product-price">Harga (Rp)</label>
+        <input id="product-price" type="number" min="0" required>
+        <label for="product-stock">Stok</label>
+        <input id="product-stock" type="number" min="0" required value="0">
+        <label for="product-image">URL gambar</label>
+        <input id="product-image" type="url" required placeholder="https://...">
+        <label for="product-description">Deskripsi</label>
+        <textarea id="product-description" rows="4" required></textarea>
+        <div class="admin-form-actions">
+          <button id="save-product" class="btn" type="submit"><i class="fa-solid fa-floppy-disk"></i> Simpan</button>
+          <button id="cancel-edit" class="btn btn-secondary" type="button" hidden>Batal</button>
+        </div>
+        <p id="product-form-msg" class="form-msg" role="alert"></p>
+      </form>
+
+      <section class="admin-products">
+        <div class="admin-toolbar">
+          <h2>Daftar Produk</h2>
+          <input id="admin-search" type="search" placeholder="Cari produk..." aria-label="Cari produk">
+        </div>
+        <div id="admin-status" class="muted" role="status">Memuat produk...</div>
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Aksi</th></tr></thead>
+            <tbody id="admin-product-list"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer></footer>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
